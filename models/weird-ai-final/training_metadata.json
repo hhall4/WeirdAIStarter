@@ -1,0 +1,7 @@
+{
+    "model": "openai-community/gpt2",
+    "device": "cuda",
+    "training_tokens": 4152760,
+    "epochs": 3,
+    "final_loss": 2.9914931627114614
+}

@@ -28,7 +28,10 @@ class TransformerBlock(nn.Module):
         self.feed_forward = FeedForward(emb_dim)
 
     def forward(self, x):
-        x = x + self.attention(self.norm1(x))
+        attention_output = self.attention(self.norm1(x))
+        if isinstance(attention_output, tuple):
+            attention_output = attention_output[0]
+        x = x + attention_output
         x = x + self.feed_forward(self.norm2(x))
 
         return x

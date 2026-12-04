@@ -47,9 +47,7 @@ class SelfAttention(nn.Module):
 
         context_vectors = attention_weights @ values
 
-        return context_vectors
-
-        raise NotImplementedError("Implement trainable self-attention.")
+        return context_vectors, attention_weights
 
 class CausalAttention(nn.Module):
     """

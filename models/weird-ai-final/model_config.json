@@ -1,0 +1,9 @@
+{
+    "model_type": "gpt2",
+    "model_name": "openai-community/gpt2",
+    "sequence_length": 256,
+    "epochs": 3,
+    "batch_size": 2,
+    "learning_rate": 5e-05,
+    "vocab_size": 50257
+}
