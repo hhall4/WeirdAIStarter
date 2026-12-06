@@ -1,0 +1,7 @@
+{
+    "model_name": "Weird AI (GPT-2)",
+    "training_stage": "GPT-2 fine-tune",
+    "developer": "Your Name",
+    "parameters": 124439808,
+    "training_time_seconds": 82.3
+}

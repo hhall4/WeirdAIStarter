@@ -1,7 +1,10 @@
 {
-    "model": "openai-community/gpt2",
-    "device": "cuda",
-    "training_tokens": 4152760,
-    "epochs": 3,
-    "final_loss": 2.9914931627114614
+    "model_name": "Weird AI",
+    "training_stage": "From-scratch pretraining",
+    "developer": "Your Name",
+    "course": "Artificial Intelligence Engineering",
+    "vocab_size": 681,
+    "parameters": 23934976,
+    "final_loss": 2.304618282318115,
+    "training_time_seconds": 183.4
 }

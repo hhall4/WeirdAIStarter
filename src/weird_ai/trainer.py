@@ -11,6 +11,7 @@ from weird_ai.losses import calc_loss_batch, calc_loss_loader
 from weird_ai.generation import generate_and_print_sample
 
 
+
 def evaluate_model(
     model,
     train_loader,
@@ -18,22 +19,7 @@ def evaluate_model(
     device,
     eval_iter
 ):
-    """
-    Evaluate the model on a limited number of training and validation batches.
-
-    Args:
-        model: The Weird AI model.
-        train_loader: Training DataLoader.
-        val_loader: Validation DataLoader.
-        device: CPU or CUDA device.
-        eval_iter: Number of batches to use for evaluation.
-
-    Returns:
-        A tuple containing:
-            train_loss: Average training loss.
-            val_loss: Average validation loss.
-    """
-
+    was_training = model.training
     model.eval()
 
     with torch.no_grad():
@@ -51,7 +37,11 @@ def evaluate_model(
             num_batches=eval_iter
         )
 
+    if was_training:
+        model.train()
+
     return train_loss, val_loss
+
 
 
 def train_model_simple(
@@ -181,6 +171,7 @@ def save_checkpoint(
         "train_losses": train_losses,
         "val_losses": val_losses,
         "track_tokens_seen": track_tokens_seen,
+        "tokens_seen": track_tokens_seen[-1] if track_tokens_seen else 0,
     }
 
     torch.save(checkpoint, checkpoint_path)
@@ -218,4 +209,8 @@ def load_checkpoint(
         "train_losses": checkpoint["train_losses"],
         "val_losses": checkpoint["val_losses"],
         "track_tokens_seen": checkpoint["track_tokens_seen"],
+        "tokens_seen": checkpoint.get(
+        "tokens_seen",
+        checkpoint["track_tokens_seen"][-1] if checkpoint["track_tokens_seen"] else 0,
+        ),
     }
